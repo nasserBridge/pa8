@@ -100,7 +100,7 @@ class TestSoftmax:
             "SoftMax Mutli Dimension",
             self.test_softmax,
             {
-                "input_tensor": torch.randn(5, 5, 10),
+                "input_tensor": torch.randn(25, 5, 10),
                 "dim": 1
             }
         )
@@ -110,7 +110,7 @@ class TestSoftmax:
             "Timing Test 1",
             self.test_softmax,
             {
-                "input_tensor": torch.randn(1, 1024) - 3,
+                "input_tensor": torch.randn(64, 1024) - 3,
                 "dim": 1
             }
         )
@@ -120,7 +120,7 @@ class TestSoftmax:
             "Timing Test 2",
             self.test_softmax,
             {
-                "input_tensor": torch.randn(1, 1024) + 3,
+                "input_tensor": torch.randn(100, 1024) + 3,
                 "dim": 1
             }
         )
@@ -131,7 +131,7 @@ class TestSoftmax:
         #//@@ 65535 is an important number for 1080ti's...
         results = self.test_harness(
             results,
-            "Timing Test 3 (Test some fun behavior in CUDA)",
+            "Timing Test 5 (Test some fun behavior in CUDA)",
             self.test_softmax,
             {
                 "input_tensor": torch.randn(1, 65535 + 5),
